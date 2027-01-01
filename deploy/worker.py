@@ -84,7 +84,7 @@ def verify(worker, url, key):
                 raise DeploymentError("Expected a JSON response from the Worker.")
             return json.loads(response.read(65536))
 
-    for attempt in range(7):
+    for attempt in range(18):
         try:
             if worker == "q6":
                 state = read("/state?run_id=verify-" + secrets.token_hex(12))
@@ -105,7 +105,7 @@ def verify(worker, url, key):
                 raise DeploymentError(f"Worker verification returned HTTP {exc.code}.") from None
         except (URLError, TimeoutError, ConnectionError):
             pass
-        if attempt < 6:
+        if attempt < 17::
             time.sleep(min(2 ** attempt, 10))
     raise DeploymentError("Worker verification timed out. Check the deployment before retrying.")
 
